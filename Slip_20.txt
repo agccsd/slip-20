@@ -1,0 +1,111 @@
+SLIP 20
+================================================================================
+Q.1 – FULL STACK DEVELOPMENT (REACT.JS)
+============================================================
+
+File Name:
+App.jsx
+
+Required Setup:
+npm install react-router-dom
+
+Program:
+import React from "react";
+import { BrowserRouter, Routes, Route, Link, useParams } from "react-router-dom";
+
+function Home() {
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
+      <h2>User List</h2>
+      <Link to="/user/1">User 1</Link>
+      <br /><br />
+      <Link to="/user/2">User 2</Link>
+      <br /><br />
+      <Link to="/user/3">User 3</Link>
+    </div>
+  );
+}
+
+function User() {
+  const { id } = useParams();
+
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
+      <h2>User Details</h2>
+      <h3>User ID: {id}</h3>
+      <p>Name: User {id}</p>
+      <Link to="/">Back to User List</Link>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/user/:id" element={<User />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
+
+How to Run:
+1. Create a React + Vite project: npm create vite@latest my-app -- --template react
+2. Navigate into the folder: cd my-app
+3. Install dependencies: npm install && npm install react-router-dom
+4. Replace the contents of src/App.jsx with the code above.
+5. Start the development server: npm run dev
+
+================================================================================
+Q.2 – MACHINE LEARNING (PYTHON)
+================================================================================
+
+Required Libraries:
+pip install numpy pandas scikit-learn
+
+Required Dataset:
+- Status: External CSV file required (not included in the PDF).
+- Filename: house_data.csv
+- Placement: Place house_data.csv in the same directory as the Python script.
+- Expected Columns: Area, Bedrooms, Age, Price
+
+
+Program:
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+
+# Load dataset (ensure house_data.csv is in the same folder)
+data = pd.read_csv("house_data.csv")
+
+# Define independent features (X) and target variable (y)
+X = data[["Area", "Bedrooms", "Age"]]
+y = data["Price"]
+
+# Split into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Train Multiple Linear Regression model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Predict on test set and evaluate R2 score
+y_pred = model.predict(X_test)
+print("R2 Score:", r2_score(y_test, y_pred))
+
+# Predict house price for a new house: Area=1500, Bedrooms=3, Age=5
+new_house = pd.DataFrame([[1500, 3, 5]], columns=["Area", "Bedrooms", "Age"])
+price = model.predict(new_house)
+print("Predicted House Price:", price[0])
+
+How to Run:
+1. Ensure house_data.csv is placed in the same directory as your script.
+2. Save the code as slip20_q2.py
+3. Install libraries: pip install numpy pandas scikit-learn
+4. Run the script: python slip20_q2.py
